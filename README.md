@@ -1,89 +1,161 @@
-# AnimeAI
+<div align="center">
 
-A modern web application that provides personalized anime recommendations using machine learning and content-based filtering.
+# 🎯 AnimeAI
 
-## 🚀 Features
+<img src="public/assets/logo.png" alt="AnimeAI Logo" width="200"/>
 
-* **Live Data Integration**: Fetches real-time anime data from the Jikan API
-* **Advanced ML Pipeline**: 
-  - TF-IDF vectorization for text processing
-  - Feature engineering for genres, studios, and years
-  - Dimensionality reduction using SVD
-  - Neural network-based embeddings
-* **Interactive Training Interface**: Real-time visualization of model training progress
-* **Content-Based Recommendations**: Uses cosine similarity for accurate anime suggestions
+> Experience personalized anime recommendations powered by machine learning
+
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-18-blue?style=flat-square&logo=react)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Vercel](https://img.shields.io/badge/Vercel-Deploy-black?style=flat-square&logo=vercel)](https://youraianime.vercel.app/)
+
+[Live Demo](https://youraianime.vercel.app/) • [Features](#-features) • [Installation](#-installation) • [ML Pipeline](#-ml-pipeline)
+
+</div>
+
+## ✨ Features
+
+### 🤖 Smart Recommendations
+- **Live Data Integration**: Real-time anime data from Jikan API
+- **ML-Powered Analysis**: Advanced content-based filtering
+- **Smart Matching**: Cosine similarity for accurate suggestions
+
+### 🎯 Technical Features
+- **TF-IDF Processing**: Advanced text vectorization
+- **Neural Networks**: Embedding generation
+- **SVD**: Efficient dimensionality reduction
+
+### 🎨 Modern Interface
+- **Real-time Progress**: Training visualization
+- **Responsive Design**: Works on all devices
+- **Dark/Light Mode**: Customizable theme
 
 ## 🛠️ Tech Stack
 
-* **Frontend**: Next.js, React, TypeScript
-* **UI Components**: Tailwind CSS, Radix UI
-* **Data Processing**: TensorFlow.js
-* **API Integration**: Jikan API (MAL)
+typescript
+const techStack = {
+  frontend: {
+    framework: 'Next.js 14',
+    ui: ['React 18', 'Tailwind CSS', 'Radix UI'],
+    language: 'TypeScript'
+  },
+  ml: {
+    processing: 'TensorFlow.js',
+    data: 'Jikan API',
+    hosting: 'Vercel'
+  }
+}
 
-## 📦 Installation
 
-1. Clone the repository:
+## 📦 Quick Start
+
 ```bash
+# Clone project
 git clone https://github.com/SinGhRishaBBh/AnimeAI.git
 cd AnimeAI
-```
 
-2. Install dependencies:
-```bash
+# Install dependencies
 npm install
-```
 
-3. Create a `.env.local` file:
-```bash
-NEXT_PUBLIC_API_URL=your_api_url_here
-```
+# Set up environment
+cp .env.example .env.local
 
-4. Run the development server:
-```bash
+# Start development
 npm run dev
 ```
 
-## 🔄 Model Training
+## 🧠 ML Pipeline
 
-The recommendation model goes through several stages:
-1. **Data Fetching**: Live anime data collection
-2. **Text Processing**: Converting descriptions to TF-IDF vectors
-3. **Feature Engineering**: Processing categorical and numerical data
-4. **Dimensionality Reduction**: SVD for efficient representation
-5. **Neural Network Training**: Generating embeddings
-6. **Model Validation**: Computing similarity matrices
+```mermaid
+graph LR
+    A[Fetch Data] --> B[Process Text]
+    B --> C[Engineer Features]
+    C --> D[Reduce Dimensions]
+    D --> E[Train Network]
+    E --> F[Generate Recommendations]
+```
+
+### Pipeline Stages
+1. **Data Collection** 📥
+   - Fetch anime metadata
+   - Clean and normalize
+   - Handle missing data
+
+2. **Text Processing** 📝
+   - TF-IDF vectorization
+   - Text normalization
+   - Stop word removal
+
+3. **Model Training** 🎯
+   - Feature engineering
+   - SVD reduction
+   - Neural network training
+
+## 💻 API Usage
+
+```typescript
+// Get anime recommendations
+const getRecommendations = async (animeId: string) => {
+  const response = await fetch('/api/recommend', {
+    method: 'POST',
+    body: JSON.stringify({ 
+      animeId, 
+      limit: 10 
+    })
+  });
+  return await response.json();
+};
+
+// Get seasonal anime
+const getSeasonalAnime = async (season: string) => {
+  return await fetch(`/api/seasonal/${season}`).then(res => res.json());
+};
+```
+
+## 🔮 Roadmap
+
+- [ ] User-based collaborative filtering
+- [ ] Profile management system
+- [ ] Seasonal recommendations (🌸 Spring, ☀️ Summer, 🍂 Fall, ❄️ Winter)
+- [ ] Batch processing optimization
+- [ ] Embedding service with caching
 
 ## 🤝 Contributing
 
+We welcome contributions! Please follow these steps:
+
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+2. Create your feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m '✨ Add amazing feature'`
+4. Push to branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
-## 📝 License
+## 👤 Author
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Authors
-
-- SinGhRishaBBh - *Initial work*
+<div align="center">
+  <a href="https://github.com/SinGhRishaBBh">
+    <img src="https://github.com/SinGhRishaBBh.png" width="100px;" style="border-radius:50%"/>
+    <br />
+    <sub><b>SinGhRishaBBh</b></sub>
+  </a>
+</div>
 
 ## 🙏 Acknowledgments
 
-- [Jikan API](https://jikan.moe/) for providing anime data
+- [Jikan API](https://jikan.moe/) for anime data
 - [MyAnimeList](https://myanimelist.net/) for being the source database
-- All contributors who help improve this project
+- All our amazing contributors! ⭐
 
-## 🔮 Future Improvements
+## ⭐ Support
 
-- [ ] Add collaborative filtering
-- [ ] Implement user profiles
-- [ ] Add seasonal anime recommendations
-- [ ] Improve model accuracy with more features
-- [ ] Add batch processing for large datasets
+If you find this project helpful, please give it a star!
 
-## 🔗 Links
+<div align="center">
 
-- GitHub Repository: [https://github.com/SinGhRishaBBh/AnimeAI](https://github.com/SinGhRishaBBh/AnimeAI)
-- Live Demo: [https://youraianime.vercel.app/](https://youraianime.vercel.app/)
+[![GitHub stars](https://img.shields.io/github/stars/SinGhRishaBBh/AnimeAI?style=social)](https://github.com/SinGhRishaBBh/AnimeAI/stargazers)
+
+[⬆ back to top](#-animeai)
+
+</div>
