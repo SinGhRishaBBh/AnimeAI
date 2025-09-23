@@ -2,18 +2,22 @@
 
 # 🎯 AnimeAI
 
-<img src="public/assets/logo.png" alt="AnimeAI Logo" width="200"/>
 
 > Experience personalized anime recommendations powered by machine learning
 
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-18-blue?style=flat-square&logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Vercel](https://img.shields.io/badge/Vercel-Deploy-black?style=flat-square&logo=vercel)](https://youraianime.vercel.app/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-Live-black?style=flat-square&logo=vercel)](https://youraianime.vercel.app/)
 
 [Live Demo](https://youraianime.vercel.app/) • [Features](#-features) • [Installation](#-installation) • [ML Pipeline](#-ml-pipeline)
 
 </div>
+
+## 📌 Overview
+
+AnimeAI is a cutting-edge anime recommendation system that leverages machine learning and real-time data to provide personalized suggestions. Built with modern web technologies and advanced ML algorithms, it offers an intuitive interface for discovering your next favorite anime.
 
 ## ✨ Features
 
@@ -34,7 +38,7 @@
 
 ## 🛠️ Tech Stack
 
-typescript
+```typescript
 const techStack = {
   frontend: {
     framework: 'Next.js 14',
@@ -47,7 +51,26 @@ const techStack = {
     hosting: 'Vercel'
   }
 }
+```
 
+## 🌐 Live Hosting
+
+### Production
+```typescript
+const deployment = {
+  production: {
+    url: 'https://youraianime.vercel.app',
+    status: 'live',
+    platform: 'Vercel',
+    monitoring: 'https://status.youraianime.vercel.app'
+  },
+  api: {
+    baseUrl: 'https://youraianime.vercel.app/api',
+    docs: '/api-docs',
+    version: 'v1'
+  }
+}
+```
 
 ## 📦 Quick Start
 
@@ -121,6 +144,13 @@ const getSeasonalAnime = async (season: string) => {
 - [ ] Seasonal recommendations (🌸 Spring, ☀️ Summer, 🍂 Fall, ❄️ Winter)
 - [ ] Batch processing optimization
 - [ ] Embedding service with caching
+
+## 🛟 Support & Documentation
+
+- 📚 [API Documentation](https://youraianime.vercel.app/api-docs)
+- 💬 [Discord Community](https://discord.gg/youraianime)
+- 📧 [Support Email](mailto:support@youraianime.vercel.app)
+- 🐛 [Bug Reports](https://github.com/SinGhRishaBBh/AnimeAI/issues)
 
 ## 🤝 Contributing
 
