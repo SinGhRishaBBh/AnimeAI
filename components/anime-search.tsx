@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from "react"
 import { Search, Star, Calendar, Play, Loader2 } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { AnimeCardSkeletonGrid } from "@/components/anime-card-skeleton"
 
 interface Anime {
   id: number
@@ -98,14 +100,19 @@ export function AnimeSearch() {
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Search className="h-5 w-5" />
-            Search Anime
-          </CardTitle>
-          <CardDescription>Find anime by title, description, or use filters to narrow down results</CardDescription>
-        </CardHeader>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Search className="h-5 w-5" />
+              Search Anime
+            </CardTitle>
+            <CardDescription>Find anime by title, description, or use filters to narrow down results</CardDescription>
+          </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-4">
             <div className="flex-1">
@@ -197,19 +204,48 @@ export function AnimeSearch() {
             </Select>
           </div>
         </CardContent>
-      </Card>
+        </Card>
+      </motion.div>
 
       {/* Search Results */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {searchResults.map((anime) => (
-          <Card key={anime.id} className="group hover:shadow-lg transition-shadow">
-            <div className="aspect-[2/3] overflow-hidden rounded-t-lg">
-              <img
-                src={anime.image || "/placeholder.svg?height=400&width=300&query=anime poster"}
-                alt={anime.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
+      {isSearching ? (
+        <AnimeCardSkeletonGrid count={8} />
+      ) : (
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            layout
+          >
+            {searchResults.map((anime, index) => (
+            <motion.div
+              key={anime.id}
+              layout
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{
+                duration: 0.4,
+                delay: index * 0.05,
+                type: "spring",
+                stiffness: 100,
+              }}
+              whileHover={{ y: -8, transition: { duration: 0.2 } }}
+            >
+              <Card className="group h-full hover:shadow-2xl transition-all duration-300 border-2 hover:border-primary/30">
+                <div className="aspect-[2/3] overflow-hidden rounded-t-lg relative">
+                  <motion.img
+                    src={anime.image || "/placeholder.svg?height=400&width=300&query=anime poster"}
+                    alt={anime.title}
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    initial={{ opacity: 0 }}
+                    whileHover={{ opacity: 1 }}
+                  />
+                </div>
             <CardContent className="p-4 space-y-3">
               <div>
                 <h3 className="font-semibold text-lg line-clamp-1">{anime.title}</h3>
@@ -256,13 +292,21 @@ export function AnimeSearch() {
                   )}
                 </Button>
               </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      )}
 
       {searchResults.length === 0 && !isSearching && (
-        <div className="text-center py-12">
+        <motion.div
+          className="text-center py-12"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
           <p className="text-muted-foreground">No anime found matching your search criteria.</p>
           <Button
             variant="outline"
@@ -276,7 +320,7 @@ export function AnimeSearch() {
           >
             Clear Filters
           </Button>
-        </div>
+        </motion.div>
       )}
     </div>
   )

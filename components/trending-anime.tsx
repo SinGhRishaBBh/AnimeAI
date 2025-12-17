@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from "react"
 import { Star, Calendar, Users, Filter, Loader2 } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { AnimeCardSkeletonGrid } from "@/components/anime-card-skeleton"
 
 interface Anime {
   id: number
@@ -69,9 +71,17 @@ export function TrendingAnime() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-12">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <span className="ml-2 text-lg">Loading trending anime...</span>
+      <div className="space-y-6">
+        <motion.div
+          className="text-center space-y-2"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-3xl font-bold">Trending Anime</h2>
+          <p className="text-muted-foreground">Loading the most popular anime...</p>
+        </motion.div>
+        <AnimeCardSkeletonGrid count={12} />
       </div>
     )
   }
@@ -87,10 +97,15 @@ export function TrendingAnime() {
 
   return (
     <div className="space-y-6">
-      <div className="text-center space-y-2">
+      <motion.div
+        className="text-center space-y-2"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
         <h2 className="text-3xl font-bold">Trending Anime</h2>
         <p className="text-muted-foreground">Discover the most popular anime across all genres and types</p>
-      </div>
+      </motion.div>
 
       {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-full">
@@ -143,26 +158,54 @@ export function TrendingAnime() {
           </div>
 
           {/* Anime Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredAnime.map((anime) => (
-              <Card key={anime.id} className="group hover:shadow-lg transition-all duration-300 overflow-hidden">
-                <div className="relative aspect-[3/4] overflow-hidden">
-                  <img
-                    src={anime.image || "/placeholder.svg"}
-                    alt={anime.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement
-                      target.src = `/placeholder.svg?height=400&width=300&query=${encodeURIComponent(anime.title + " anime poster")}`
-                    }}
-                  />
-                  <div className="absolute top-2 right-2">
-                    <Badge variant="secondary" className="bg-black/70 text-white">
-                      <Star className="h-3 w-3 mr-1 fill-yellow-400 text-yellow-400" />
-                      {anime.rating.toFixed(1)}
-                    </Badge>
-                  </div>
-                </div>
+          <AnimatePresence mode="popLayout">
+            <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" layout>
+              {filteredAnime.map((anime, index) => (
+                <motion.div
+                  key={anime.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.03,
+                    type: "spring",
+                    stiffness: 100,
+                  }}
+                  whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                >
+                  <Card className="group h-full hover:shadow-2xl transition-all duration-300 overflow-hidden border-2 hover:border-primary/30">
+                    <div className="relative aspect-[3/4] overflow-hidden">
+                      <motion.img
+                        src={anime.image || "/placeholder.svg"}
+                        alt={anime.title}
+                        className="w-full h-full object-cover"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.3 }}
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement
+                          target.src = `/placeholder.svg?height=400&width=300&query=${encodeURIComponent(anime.title + " anime poster")}`
+                        }}
+                      />
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        initial={{ opacity: 0 }}
+                        whileHover={{ opacity: 1 }}
+                      />
+                      <div className="absolute top-2 right-2">
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ delay: index * 0.03 + 0.2, type: "spring" }}
+                        >
+                          <Badge variant="secondary" className="bg-black/70 text-white">
+                            <Star className="h-3 w-3 mr-1 fill-yellow-400 text-yellow-400" />
+                            {anime.rating.toFixed(1)}
+                          </Badge>
+                        </motion.div>
+                      </div>
+                    </div>
 
                 <CardContent className="p-4 space-y-3">
                   <div>
@@ -206,14 +249,21 @@ export function TrendingAnime() {
                         </div>
                       )}
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                    </div>
+                  </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
           {filteredAnime.length === 0 && (
-            <div className="text-center py-12">
+            <motion.div
+              className="text-center py-12"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
               <p className="text-muted-foreground">No anime found matching your filters.</p>
               <Button
                 variant="outline"
@@ -225,7 +275,7 @@ export function TrendingAnime() {
               >
                 Clear Filters
               </Button>
-            </div>
+            </motion.div>
           )}
         </TabsContent>
       </Tabs>
